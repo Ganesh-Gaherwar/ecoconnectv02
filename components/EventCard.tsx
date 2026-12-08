@@ -1,7 +1,7 @@
-import Avatar from "./Avatar";
 import Link from "next/link";
-import { fmt, isLive, isToday } from "../lib/events";
+import { dateParts, fmt, isLive, isToday } from "../lib/events";
 import EventActions from "./EventActions";
+import Avatar from "./Avatar";
 
 type E = {
   id: string;
@@ -26,63 +26,80 @@ export default function EventCard({
 }) {
   const live = isLive(e);
   const today = live && !e.cancelled && isToday(e.starts_at);
+  const done = !live || e.cancelled;
+  const p = dateParts(e.starts_at);
   const when = fmt(e.starts_at);
+  const left = e.capacity - joined;
+  const pct = Math.min(100, Math.round((joined / e.capacity) * 100));
+
   return (
-    <div className="mb-3 rounded-xl border p-4">
+    <article className="ev">
       {ngo && (
-        <Link href={`/ngos/${ngo.id}`} className="mb-3 flex items-center gap-3">
+        <Link href={`/ngos/${ngo.id}`} className="ev-ngo">
           <Avatar name={ngo.name} url={ngo.logo_url} />
-          <b className="hover:underline">
-            {ngo.name} <span className="text-green-700">✔</span>
-          </b>
+          <span>
+            {ngo.name} <b style={{ color: "var(--leaf)" }}>✔</b>
+          </span>
         </Link>
       )}
-            <h3 className="text-lg font-semibold">
-        <Link href={`/events/${e.id}`} className="hover:underline">
-          {e.title}
-        </Link>
-      </h3>
-      <div className="mt-1 flex flex-wrap gap-2 text-xs">
-        <span className="rounded-full bg-gray-200 px-2 py-0.5 text-gray-800">{e.type}</span>
-        {today && (
-          <span className="rounded-full bg-amber-600 px-2 py-0.5 text-white">Happening today</span>
-        )}
-        {e.cancelled && (
-          <span className="rounded-full bg-red-700 px-2 py-0.5 text-white">Cancelled</span>
-        )}
-        {!e.cancelled && !live && (
-          <span className="rounded-full bg-gray-200 px-2 py-0.5 text-gray-800">✔ Completed</span>
+
+      <div className="ev-main">
+        <div className="tile" data-type={done ? "done" : e.type}>
+          <span className="tile-wd">{p.wd}</span>
+          <span className="tile-day">{p.day}</span>
+          <span className="tile-mon">{p.mon}</span>
+        </div>
+
+        <div className="ev-body">
+          <h3>
+            <Link href={`/events/${e.id}`}>{e.title}</Link>
+          </h3>
+          <div className="badges">
+            <span className="badge">{e.type}</span>
+            {today && <span className="badge badge-today">Happening today</span>}
+            {e.cancelled && <span className="badge badge-off">Cancelled</span>}
+            {!e.cancelled && !live && <span className="badge">Completed</span>}
+          </div>
+          <p className="ev-meta">
+            {p.time} at {e.place}
+          </p>
+          {e.bring && (
+            <p className="ev-meta">
+              <span>Bring:</span> {e.bring}
+            </p>
+          )}
+
+          {live && !e.cancelled ? (
+            <>
+              <div className={`bar ${left <= 5 ? "hot" : ""}`}>
+                <i style={{ width: `${pct}%` }} />
+              </div>
+              <p className="spots">
+                {joined} of {e.capacity} spots filled
+                {left > 0 && left <= 5 ? `, only ${left} left` : ""}
+              </p>
+            </>
+          ) : (
+            !e.cancelled && <p className="spots">{joined} volunteers took part</p>
+          )}
+        </div>
+      </div>
+
+      <div className="ev-actions">
+        {live && !e.cancelled ? (
+          <EventActions
+            eventId={e.id}
+            title={e.title}
+            when={when}
+            place={e.place}
+            full={joined >= e.capacity}
+          />
+        ) : (
+          <button disabled className="btn btn-ghost">
+            {e.cancelled ? "Event cancelled" : "Event completed"}
+          </button>
         )}
       </div>
-      <p className="mt-2 text-sm">
-        📅 {when}
-        <br />
-        📍 {e.place}
-        {e.bring && (
-          <>
-            <br />
-            🎒 Bring: {e.bring}
-          </>
-        )}
-      </p>
-      <p className="mt-2 text-sm text-gray-600">
-        {!live && !e.cancelled
-          ? `${joined} volunteers took part`
-          : `${joined} of ${e.capacity} spots filled`}
-      </p>
-      {live && !e.cancelled ? (
-        <EventActions
-          eventId={e.id}
-          title={e.title}
-          when={when}
-          place={e.place}
-          full={joined >= e.capacity}
-        />
-      ) : (
-        <button disabled className="mt-3 rounded border px-4 py-2 opacity-60">
-          {e.cancelled ? "Event cancelled" : "Event completed"}
-        </button>
-      )}
-    </div>
+    </article>
   );
 }

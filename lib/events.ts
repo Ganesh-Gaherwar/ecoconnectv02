@@ -33,3 +33,14 @@ export function fmt(iso: string) {
     minute: "2-digit",
   });
 }
+export function dateParts(iso: string) {
+  const d = new Date(iso);
+  const f = (o: Intl.DateTimeFormatOptions) =>
+    d.toLocaleString("en-IN", { timeZone: TZ, ...o });
+  return {
+    wd: f({ weekday: "short" }),
+    day: f({ day: "numeric" }),
+    mon: f({ month: "short" }),
+    time: f({ hour: "numeric", minute: "2-digit" }),
+  };
+}

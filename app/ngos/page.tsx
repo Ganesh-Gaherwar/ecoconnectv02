@@ -35,7 +35,7 @@ async function List() {
 
 export default function NgosPage() {
   return (
-    <main className="mx-auto max-w-2xl p-6">
+    <main className="wrap py-6">
       <h1 className="mb-4 text-2xl font-bold">Verified NGOs in Pune</h1>
       <Suspense fallback={<p>Loading...</p>}>
         <List />

@@ -40,42 +40,43 @@ async function Feed({ searchParams }: { searchParams: Promise<SP> }) {
     const s = p.toString();
     return s ? `/?${s}` : "/";
   };
-  const chip = "rounded-full border px-3 py-1.5 text-sm";
-  const on = "bg-green-700 text-white border-green-700";
 
   return (
     <>
-      <form action="/" className="mb-3 flex gap-2">
+      <form action="/" className="search">
         <input
           name="q"
           defaultValue={q}
-          placeholder="🔍 Search by area, event or NGO (e.g. Baner, plantation)"
-          className="w-full rounded border p-2"
+          placeholder="Search by area, event or NGO, e.g. Baner"
+          className="field"
         />
         {wk === "1" && <input type="hidden" name="wk" value="1" />}
         {type !== "All" && <input type="hidden" name="type" value={type} />}
-        <button className="rounded bg-green-700 px-4 font-semibold text-white">Go</button>
+        <button className="btn btn-primary">Search</button>
       </form>
 
-      <div className="mb-4 flex flex-wrap gap-2">
-        <Link href={link({ wk: wk === "1" ? "" : "1" })} className={`${chip} ${wk === "1" ? on : ""}`}>
-          📅 This weekend
+      <div className="chips">
+        <Link
+          href={link({ wk: wk === "1" ? "" : "1" })}
+          className={`chip ${wk === "1" ? "chip-on" : "chip-sun"}`}
+        >
+          This weekend
         </Link>
         {TYPES.map((t) => (
-          <Link key={t} href={link({ type: t })} className={`${chip} ${type === t ? on : ""}`}>
+          <Link key={t} href={link({ type: t })} className={`chip ${type === t ? "chip-on" : ""}`}>
             {t}
           </Link>
         ))}
       </div>
 
+      <p className="count">
+        {list.length} {list.length === 1 ? "event" : "events"} found
+      </p>
+
       {list.length === 0 ? (
-        <p className="rounded-xl border p-4 text-gray-600">
-          No events match. Try another search or filter.
-        </p>
+        <p className="ev">No events match. Try another search or filter.</p>
       ) : (
-        list.map((e) => (
-          <EventCard key={e.id} e={e} joined={joined.get(e.id) ?? 0} ngo={e.ngos} />
-        ))
+        list.map((e) => <EventCard key={e.id} e={e} joined={joined.get(e.id) ?? 0} ngo={e.ngos} />)
       )}
     </>
   );
@@ -83,13 +84,21 @@ async function Feed({ searchParams }: { searchParams: Promise<SP> }) {
 
 export default function Home({ searchParams }: { searchParams: Promise<SP> }) {
   return (
-    <main className="mx-auto max-w-2xl p-6">
-      <h1 className="mb-1 text-3xl font-bold">🌿 EcoConnect Pune</h1>
-      <p className="mb-3 text-gray-600">Find clean-up and tree-plantation events this weekend.</p>
-      
-      <Suspense fallback={<p>Loading events...</p>}>
-        <Feed searchParams={searchParams} />
-      </Suspense>
+    <main>
+      <section className="hero">
+        <div className="wrap">
+          <h1>Find a clean-up near you this weekend.</h1>
+          <p>
+            Verified Pune NGOs post their clean-ups, plantation drives and beach trips here. Pick one,
+            tap &ldquo;I&rsquo;m coming&rdquo;, and show up.
+          </p>
+        </div>
+      </section>
+      <div className="wrap feed">
+        <Suspense fallback={<p>Loading events...</p>}>
+          <Feed searchParams={searchParams} />
+        </Suspense>
+      </div>
     </main>
   );
 }

@@ -98,7 +98,7 @@ async function Pending() {
 
 export default function AdminPage() {
   return (
-    <main className="mx-auto max-w-2xl p-6">
+    <main className="wrap py-6">
       <h1 className="mb-4 text-2xl font-bold">Admin · Pending NGOs</h1>
       <Suspense fallback={<p>Loading...</p>}>
         <Pending />

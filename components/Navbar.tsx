@@ -20,29 +20,30 @@ export default async function Navbar() {
     hasNgo = (count ?? 0) > 0;
   }
 
-  const link = "rounded-full px-3 py-1.5 text-sm hover:bg-gray-100 hover:text-gray-900";
   return (
-    <nav className="mx-auto flex max-w-3xl flex-wrap items-center gap-1 p-3">
-      <Link href="/" className="mr-auto text-lg font-bold text-green-700">
-        🌿 EcoConnect
+    <nav className="wrap nav">
+      <Link href="/" className="brand">
+        <span className="brand-mark">🌿</span>
+        EcoConnect
       </Link>
-      <Link href="/" className={link}>Events</Link>
-      <Link href="/ngos" className={link}>NGOs</Link>
+      <Link href="/" className="navlink">Events</Link>
+      <Link href="/ngos" className="navlink">NGOs</Link>
       {!user && (
         <>
-          <Link href="/register-ngo" className={link}>Register NGO</Link>
-          <Link href="/login" className={link}>Login</Link>
+          <Link href="/login" className="navlink">Login</Link>
+          <Link href="/register-ngo" className="btn btn-sun btn-sm">Register NGO</Link>
         </>
       )}
       {user && (
-        <Link href={hasNgo ? "/dashboard" : "/register-ngo"} className={link}>
+        <Link href={hasNgo ? "/dashboard" : "/register-ngo"} className="navlink">
           {hasNgo ? "My Dashboard" : "Register NGO"}
         </Link>
       )}
-      {isAdmin && <Link href="/admin" className={link}>Admin</Link>}
+            {user && <Link href="/profile" className="navlink">My profile</Link>}
+      {isAdmin && <Link href="/admin" className="navlink">Admin</Link>}
       {user && (
         <form action={signOut}>
-          <button className={link}>Logout</button>
+          <button className="navlink">Logout</button>
         </form>
       )}
     </nav>
