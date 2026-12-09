@@ -1,3 +1,7 @@
+import GalleryManager from "../../components/GalleryManager";
+import ReportForm from "../../components/ReportForm";
+import AttendanceList from "../../components/AttendanceList";
+import EventPhoto from "../../components/EventPhoto";
 import LogoUpload from "../../components/LogoUpload";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -62,11 +66,16 @@ async function Dashboard() {
     .eq("ngo_id", ngo.id)
     .order("starts_at", { ascending: false });
   const list = events ?? [];
+    const { data: gallery } = await supabase
+    .from("ngo_photos")
+    .select("id,path,url")
+    .eq("ngo_id", ngo.id)
+    .order("created_at");
 
   const { data: regs } = list.length
     ? await supabase
         .from("registrations")
-        .select("event_id,name,phone")
+                .select("id,event_id,name,phone,attended")
         .in("event_id", list.map((e) => e.id))
     : { data: [] };
 
@@ -99,6 +108,11 @@ async function Dashboard() {
         </button>
       </form>
 
+      <div className="mb-6 rounded-xl border p-4">
+        <h2 className="mb-2 text-lg font-semibold">Photo gallery</h2>
+        <GalleryManager ngoId={ngo.id} photos={gallery ?? []} />
+      </div>
+
       <form action={addEvent} className="mb-6 rounded-xl border p-4">
         <h2 className="mb-2 text-lg font-semibold">+ Add a new event</h2>
         <input type="hidden" name="ngo_id" value={ngo.id} />
@@ -120,6 +134,15 @@ async function Dashboard() {
         <input name="capacity" type="number" min={1} defaultValue={20} className={input} />
         <label className={label}>What should volunteers bring?</label>
         <input name="bring" className={input} placeholder="Gloves, water bottle" />
+                <label className={label}>About this event (optional)</label>
+        <textarea
+          name="description"
+          rows={4}
+          className={input}
+          placeholder="What will volunteers do? Who can join?"
+        />
+        <label className={label}>Meeting point (optional)</label>
+        <input name="meeting_point" className={input} placeholder="e.g. Gate 2, near the temple" />
         <button className="mt-3 rounded bg-green-700 px-4 py-2 font-semibold text-white">
           Publish event
         </button>
@@ -139,19 +162,22 @@ async function Dashboard() {
             <p className="text-sm text-gray-600">
               {fmt(e.starts_at)} · {r.length}/{e.capacity} joined
             </p>
-
-            <details className="mt-2">
-              <summary className="cursor-pointer text-sm">Registered volunteers ({r.length})</summary>
-              {r.length ? (
-                r.map((v, i) => (
-                  <p key={i} className="py-0.5 text-sm text-gray-600">
-                    👤 {v.name} · 📞 {v.phone}
-                  </p>
-                ))
-              ) : (
-                <p className="text-sm text-gray-600">No sign-ups yet.</p>
-              )}
-            </details>
+                        <EventPhoto eventId={e.id} current={e.cover_url} />
+            <div className="mt-2">
+              <AttendanceList
+                eventId={e.id}
+                regs={r}
+                started={new Date(e.starts_at) <= new Date()}
+                cancelled={e.cancelled}
+              />
+              <ReportForm
+                e={e}
+                started={new Date(e.starts_at) <= new Date()}
+                cancelled={e.cancelled}
+                present={r.filter((v) => v.attended === true).length}
+                total={r.length}
+              />
+            </div>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {live && !e.cancelled && (

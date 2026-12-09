@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #10302b;
+  --ink: #0f2d27;
   --muted: #3e5c54;
   --leaf: #0e8a45;
   --leaf-dark: #0a6b35;
   --sun: #ffd23f;
   --coral: #ff6b4a;
   --sky: #3aa5ff;
-  --mint: #e8f6ee;
-  --line: #d3e2da;
+  --mint: #eaf6ef;
+  --soft: #f6f9f7;
+  --line: #e2e9e5;
+  --line-strong: #c9d6cf;
   color-scheme: light;
 }
 
@@ -20,50 +22,56 @@ body {
 }
 body {
   font-family: var(--font-body), system-ui, sans-serif;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 h1,
 h2,
 h3 {
   font-family: var(--font-display), system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 :focus-visible {
   outline: 3px solid var(--sky);
   outline-offset: 2px;
 }
 
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
 .wrap {
   max-width: 720px;
   margin: 0 auto;
   padding-left: 20px;
   padding-right: 20px;
 }
+.section {
+  padding: 56px 0;
+}
 
 /* मेनू */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 30;
   background: #fff;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 .nav {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  gap: 6px;
+  height: 68px;
 }
 .brand {
-  margin-right: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 21px;
   font-weight: 800;
-  font-size: 20px;
+  letter-spacing: -0.02em;
 }
 .brand-mark {
   display: inline-grid;
@@ -72,17 +80,68 @@ h3 {
   height: 34px;
   border-radius: 50%;
   background: var(--sun);
-  border: 2px solid var(--ink);
   font-size: 17px;
+}
+.nav-links,
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-links {
+  margin-left: 28px;
+  margin-right: auto;
 }
 .navlink {
   padding: 8px 12px;
-  border-radius: 999px;
-  font-weight: 600;
+  border-radius: 10px;
   font-size: 15px;
+  font-weight: 600;
 }
 .navlink:hover {
   background: var(--mint);
+}
+.nav-mobile {
+  display: none;
+  position: relative;
+  margin-left: auto;
+}
+.nav-mobile summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  font-weight: 700;
+}
+.nav-mobile summary::-webkit-details-marker {
+  display: none;
+}
+.nav-sheet {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  min-width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(15, 45, 39, 0.12);
+}
+.nav-sheet .btn {
+  width: 100%;
+}
+@media (max-width: 860px) {
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+  .nav-mobile {
+    display: block;
+  }
 }
 
 /* बटणं */
@@ -91,9 +150,9 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 0.65rem 1.2rem;
-  border: 2px solid transparent;
-  border-radius: 999px;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.15s;
@@ -103,7 +162,7 @@ h3 {
   cursor: not-allowed;
 }
 .btn-sm {
-  padding: 0.4rem 0.9rem;
+  padding: 0.5rem 0.95rem;
   font-size: 14px;
 }
 .btn-primary {
@@ -115,7 +174,7 @@ h3 {
 }
 .btn-ghost {
   background: #fff;
-  border-color: var(--ink);
+  border-color: var(--line-strong);
   color: var(--ink);
 }
 .btn-ghost:hover:not(:disabled) {
@@ -123,7 +182,6 @@ h3 {
 }
 .btn-sun {
   background: var(--sun);
-  border-color: var(--ink);
   color: var(--ink);
 }
 .btn-sun:hover:not(:disabled) {
@@ -132,70 +190,140 @@ h3 {
 
 /* स्वागत-विभाग */
 .hero {
-  position: relative;
-  overflow: hidden;
-  background: var(--mint);
-  border-bottom: 2px solid var(--ink);
-  padding: 44px 0 40px;
+  padding: 56px 0 48px;
 }
-.hero::after {
-  content: "";
-  position: absolute;
-  right: -70px;
-  top: -70px;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: var(--sun);
-  border: 2px solid var(--ink);
-}
-.hero .wrap {
-  position: relative;
-  z-index: 1;
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
 }
 .hero h1 {
-  max-width: 16ch;
-  font-size: clamp(2.2rem, 8vw, 3.6rem);
-  line-height: 1.02;
+  max-width: 14ch;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+.hero-sub {
+  max-width: 48ch;
+  margin-top: 16px;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+.hero-search {
+  display: flex;
+  gap: 8px;
+  max-width: 560px;
+  margin-top: 26px;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 45, 39, 0.08);
+}
+.hero-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+.hero-search input::placeholder {
+  color: #6b837a;
+}
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.trust {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  height: 400px;
+}
+.collage > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.collage > div:first-child {
+  grid-row: span 2;
+}
+.collage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .collage {
+    height: 260px;
+  }
+}
+
+/* आकड्यांची पट्टी */
+.stats {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
+}
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 64px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+.stats-row div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.stats-row b {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 28px;
   font-weight: 800;
 }
-.hero p {
-  margin-top: 14px;
-  max-width: 46ch;
-  font-size: 1.05rem;
+.stats-row span {
+  font-size: 14px;
   color: var(--muted);
 }
 
-/* सर्च आणि फिल्टर */
-.feed {
-  padding-top: 22px;
-  padding-bottom: 56px;
+/* इव्हेंट्स विभाग */
+.section-head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
 }
-.search {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.field {
-  width: 100%;
-  padding: 0.65rem 1.1rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
-}
-.field::placeholder {
-  color: #667f76;
+.count {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--muted);
 }
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin: 18px 0 26px;
 }
 .chip {
-  padding: 0.4rem 0.9rem;
-  border: 2px solid var(--line);
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: #fff;
   font-size: 14px;
@@ -206,86 +334,167 @@ h3 {
 }
 .chip-sun {
   background: var(--sun);
-  border-color: var(--ink);
+  border-color: var(--sun);
 }
 .chip-on {
   background: var(--ink);
   border-color: var(--ink);
   color: #fff;
 }
-.count {
-  margin: 16px 0 12px;
-  font-size: 14px;
-  color: var(--muted);
+.egrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+@media (max-width: 980px) {
+  .egrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .egrid {
+    grid-template-columns: 1fr;
+  }
+}
+.ev {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
 }
 
 /* इव्हेंट कार्ड */
-.ev {
-  margin-bottom: 16px;
-  padding: 16px;
-  border: 2px solid var(--ink);
-  border-radius: 22px;
+.ecard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
   background: #fff;
 }
-.ev-ngo {
+.ecard:hover {
+  border-color: var(--line-strong);
+}
+.cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--mint);
+}
+.cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.is-done .cover svg {
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+.wrap .ecard .cover {
+  aspect-ratio: 21 / 9;
+}
+.datechip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-  font-weight: 700;
+  min-width: 46px;
+  padding: 5px 9px;
+  border-radius: 12px;
+  background: #fff;
+  line-height: 1.1;
 }
-.ev-ngo:hover span {
-  text-decoration: underline;
-}
-.ev-main {
-  display: flex;
-  gap: 14px;
-}
-.ev-body {
-  min-width: 0;
-  flex: 1;
-}
-.ev h3 {
-  font-size: 1.25rem;
-  line-height: 1.15;
+.datechip b {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 20px;
   font-weight: 800;
 }
-.ev h3 a:hover {
-  text-decoration: underline;
-}
-.ev-meta {
-  font-size: 14.5px;
-  line-height: 1.55;
-}
-.ev-meta span {
+.datechip span {
+  font-size: 12px;
+  font-weight: 700;
   color: var(--muted);
 }
-.badges {
+.cover-badges {
+  position: absolute;
+  top: 12px;
+  right: 12px;
   display: flex;
-  flex-wrap: wrap;
   gap: 6px;
-  margin: 8px 0;
 }
-.badge {
-  padding: 2px 10px;
-  border: 1.5px solid var(--line);
+.pill {
+  padding: 3px 10px;
   border-radius: 999px;
-  background: var(--mint);
+  background: #fff;
   font-size: 12px;
   font-weight: 700;
 }
-.badge-today {
+.pill-today {
   background: var(--coral);
-  border-color: var(--ink);
 }
-.badge-off {
+.pill-off {
   background: var(--ink);
-  border-color: var(--ink);
   color: #fff;
 }
-.bar {
+.ebody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+}
+.etype {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.etype::before {
+  content: "";
+  width: 8px;
   height: 8px;
-  margin: 12px 0 4px;
+  border-radius: 50%;
+  background: var(--dot, var(--leaf));
+}
+.etype[data-type="Plantation"] {
+  --dot: #e6b800;
+}
+.etype[data-type="Beach Cleanup"] {
+  --dot: var(--sky);
+}
+.etype[data-type="Waste Collection"] {
+  --dot: var(--coral);
+}
+.ecard h3 {
+  margin: 4px 0 8px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.ecard h3 a:hover {
+  text-decoration: underline;
+}
+.emeta {
+  font-size: 14px;
+  color: var(--muted);
+}
+.engo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+.engo:hover span {
+  text-decoration: underline;
+}
+.bar {
+  height: 6px;
+  margin: 14px 0 4px;
   overflow: hidden;
   border-radius: 99px;
   background: var(--line);
@@ -304,52 +513,157 @@ h3 {
   color: var(--muted);
 }
 .ev-actions {
-  margin-top: 14px;
+  margin-top: auto;
+  padding-top: 14px;
 }
 
-/* तारखेचा तुकडा */
-.tile {
-  align-self: flex-start;
-  flex: none;
-  width: 68px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 0;
-  border: 2px solid var(--ink);
-  border-radius: 16px;
-  background: var(--mint);
-  color: var(--ink);
-  line-height: 1.05;
+/* How it works */
+.how {
+  background: var(--soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
-.tile-wd,
-.tile-mon {
-  font-size: 13px;
-  font-weight: 600;
-}
-.tile-day {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 30px;
+.how h2,
+.ngos-sec h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
   font-weight: 800;
 }
-.tile[data-type="Cleanup"] {
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 28px;
+}
+.step-n {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  border-radius: 50%;
   background: var(--leaf);
   color: #fff;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
 }
-.tile[data-type="Plantation"] {
-  background: var(--sun);
+.step h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
 }
-.tile[data-type="Beach Cleanup"] {
-  background: var(--sky);
+.step p {
+  margin-top: 6px;
+  max-width: 34ch;
+  color: var(--muted);
 }
-.tile[data-type="Waste Collection"] {
-  background: var(--coral);
+@media (max-width: 760px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 }
-.tile[data-type="done"] {
-  background: #e4e9e6;
-  border-color: #9db0a8;
-  color: #5d6f68;
+
+/* Verified NGOs */
+.ngos-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+.ngo-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+}
+.ngo-pill:hover {
+  border-color: var(--ink);
+}
+
+/* NGO साठी आमंत्रण */
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 64px;
+  padding: 44px;
+  border-radius: 28px;
+  background: var(--ink);
+  color: #fff;
+}
+.cta h2 {
+  max-width: 22ch;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.cta p {
+  margin-top: 8px;
+  max-width: 48ch;
+  color: #cfe3da;
+}
+@media (max-width: 640px) {
+  .cta {
+    padding: 28px;
+  }
+}
+
+/* फूटर */
+.site-footer {
+  padding: 44px 0 28px;
+  border-top: 1px solid var(--line);
+  background: var(--soft);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+}
+.footer-about p {
+  max-width: 36ch;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.footer-col b {
+  margin-bottom: 2px;
+}
+.footer-col a {
+  color: var(--muted);
+}
+.footer-col a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.footer-note {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -357,46 +671,503 @@ h3 {
     transition: none !important;
   }
 }
-/* फूटर */
-.site-footer {
-  margin-top: 32px;
-  padding: 32px 0 28px;
+/* माहितीची पानं */
+.prose {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+.prose h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.prose h2 {
+  margin-top: 36px;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.prose p,
+.prose li {
+  margin-top: 10px;
+  max-width: 68ch;
+  color: #2b4a43;
+}
+.prose ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+.prose a {
+  text-decoration: underline;
+}
+.prose .lead {
+  margin-top: 14px;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+.prose .updated {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.faq {
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "+";
+  font-size: 22px;
+  color: var(--leaf);
+}
+.faq[open] summary::after {
+  content: "−";
+}
+.faq p {
+  margin: 0 0 16px;
+}
+
+/* फूटरमध्ये चार रकाने */
+.footer-grid {
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+}
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* 404, एरर आणि लोडिंग */
+.state {
+  display: grid;
+  min-height: 62vh;
+  place-items: center;
+  padding: 64px 24px;
+  text-align: center;
+}
+.state-code {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(5rem, 18vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+}
+.state-zero {
+  display: inline-grid;
+  place-items: center;
+  width: 0.85em;
+  height: 0.85em;
+  margin: 0 0.04em;
+  border-radius: 50%;
+  background: var(--sun);
+}
+.state h1 {
+  margin-top: 14px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+}
+.state p {
+  max-width: 46ch;
+  margin: 10px auto 0;
+  color: var(--muted);
+}
+.state-ref {
+  font-size: 13px;
+}
+.state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.skel {
+  border-radius: 8px;
+  background: var(--line);
+  animation: skel-pulse 1.4s ease-in-out infinite;
+}
+.skel-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.skel-cover {
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+@keyframes skel-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel {
+    animation: none;
+  }
+}
+/* उपस्थिती नोंद */
+.att {
+  margin-top: 10px;
+}
+.att summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.att-note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.att-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.att-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.att-phone {
+  margin-left: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: underline;
+}
+.att-btns {
+  display: flex;
+  gap: 6px;
+}
+.att-absent {
   background: var(--ink);
   color: #fff;
 }
-.footer-grid {
+.att-status {
+  font-size: 13px;
+  font-weight: 700;
+}
+/* परिणामाचे आकडे */
+.impact {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 12px;
 }
-.footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.impact > div {
+  min-width: 140px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--mint);
+}
+.impact b {
+  display: block;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 20px;
+  font-size: 1.8rem;
   font-weight: 800;
+  line-height: 1.1;
 }
-.site-footer p {
-  max-width: 34ch;
-  margin-top: 8px;
+.impact span {
   font-size: 14px;
-  color: #cfe3da;
+  color: var(--muted);
 }
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+/* इव्हेंट तपशील पान */
+.back {
   font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
 }
-.footer-links a:hover {
+.back:hover {
+  color: var(--ink);
   text-decoration: underline;
 }
-.footer-note {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid #2c4b44;
+.d-cover {
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 22px;
+  aspect-ratio: 21 / 8;
+  background: var(--mint);
+}
+.d-cover svg,
+.d-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.d-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 40px;
+  align-items: start;
+  margin-top: 28px;
+}
+.d-title {
+  margin: 6px 0 10px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+}
+.badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.pill-soft {
+  background: var(--mint);
+}
+.d-ngo {
+  display: inline-flex;
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+}
+.d-sec {
+  margin-top: 32px;
+}
+.d-sec h2 {
+  margin-bottom: 10px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.d-text {
+  max-width: 62ch;
+  white-space: pre-line;
+}
+.facts {
+  display: grid;
+  gap: 14px;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px;
+}
+.facts dt {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+}
+.d-card {
+  position: sticky;
+  top: 92px;
+  padding: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 45, 39, 0.08);
+}
+.d-card .big {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.d-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+@media (max-width: 900px) {
+  .d-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .d-card {
+    position: static;
+  }
+  .d-cover {
+    aspect-ratio: 16 / 9;
+  }
+  .facts > div {
+    grid-template-columns: 110px 1fr;
+  }
+}
+
+/* परिणामाचे आकडे */
+.impact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.impact > div {
+  min-width: 140px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--mint);
+}
+.impact b {
+  display: block;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.impact span {
+  font-size: 14px;
+  color: var(--muted);
+}
+/* NGO profile */
+.ngo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+.ngo-head h1 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.ngo-meta {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.ngo-actions {
+  margin-left: auto;
+}
+.follow-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+/* सूचनांचा घंटा */
+.bell {
+  position: relative;
+}
+.bell summary {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+.bell summary::-webkit-details-marker {
+  display: none;
+}
+.bell summary:hover {
+  background: var(--mint);
+}
+.bell-badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--coral);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+.bell-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 40;
+  width: min(360px, 92vw);
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 45, 39, 0.14);
+}
+.bell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.bell-link {
+  color: var(--leaf);
   font-size: 13px;
-  color: #a9c4b9;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.bell-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.bell-item span {
+  color: var(--muted);
+}
+.bell-item:hover {
+  background: var(--soft);
+}
+.bell-item.unread {
+  background: var(--mint);
+}
+.bell-tag {
+  color: var(--leaf) !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+.bell-when {
+  font-size: 12px;
+}
+.bell-empty {
+  padding: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 860px) {
+  .nav-bell {
+    margin-left: auto;
+  }
+  .nav-mobile {
+    margin-left: 8px;
+  }
+  .bell {
+    position: static;
+  }
+  .bell-panel {
+    left: 12px;
+    right: 12px;
+    top: calc(100% + 6px);
+    width: auto;
+  }
 }
